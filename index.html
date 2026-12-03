@@ -234,7 +234,7 @@ body.ctrlMode #stage,body.ctrlMode #hud{display:none}
 .ctGrid button:active,.ctRow button:active{transform:scale(.96);filter:brightness(1.3)}
 .ctGrid button .cd,.ctRow button .cd{position:absolute;left:0;right:0;bottom:0;height:0;background:#000a}
 .ctGrid button.ready,.ctRow button.ready{border-color:#ffd23f;box-shadow:0 0 24px #ffd23f}
-#ctSwap{font:inherit;background:none;border:1px solid var(--line);color:var(--muted);border-radius:12px;padding:10px}
+
 
 .bar s{position:absolute;left:0;top:0;bottom:0;background:rgba(255,255,255,.6);width:100%}
 .bar i{position:relative}
@@ -300,6 +300,87 @@ body.ctrlMode #stage,body.ctrlMode #hud{display:none}
   .fcard em,.sb{display:none}.fcard{padding:5px 10px}.mv2{margin-top:3px}.mv2 .nm{display:inline}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+
+/* ===== Control del celular: vertical y horizontal ===== */
+#ctrl{height:100dvh;overflow:hidden}
+.ctRoleBtns,.ctCheer,.ctTeamBox,.ctTools,.ctInfo{display:flex;flex-direction:column;gap:10px}
+.ctTeamBox{gap:6px}
+.ctGrid{min-height:0}
+.ctGrid button,.ctRow button{min-height:0}
+@media (orientation:landscape) and (max-height:600px){
+  #ctrl{padding:6px 12px calc(6px + var(--safeB));gap:6px}
+  #ctHead b{font-size:15px!important}
+  .ctScreen{gap:8px}
+  .ctScreen h2{font-size:20px!important}
+  .ctScreen .hint{font-size:11px}
+  .ctBig{font-size:17px;padding:12px}
+  .ctRoleBtns{flex-direction:row}.ctRoleBtns .ctBig{flex:1;padding:22px 10px}
+  #ctJoin{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center}#ctJoin h2,#ctJoin .hint{width:100%}#ctCode{width:44%;font-size:30px;padding:8px}#ctGo{width:30%}
+  #ctPad.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"info grid" "row grid" "tools grid";gap:8px 12px}
+  #ctPad .ctInfo{grid-area:info;gap:5px}#ctPad .ctGrid{grid-area:grid;gap:8px}#ctPad .ctRow{grid-area:row;min-height:0;gap:8px}#ctPad .ctTools{grid-area:tools;flex-direction:row;gap:6px}
+  .ctTop{font-size:15px}
+  .ctGrid button,.ctRow button{font-size:13px;border-radius:16px;gap:2px}
+  .ctGrid button span{font-size:30px}.ctRow button span{font-size:24px}.ctRow button em{font-size:11px}
+  .ctSmall{padding:7px 8px;font-size:11px}.ctTools .ctSmall,.ctRow2 .ctSmall{flex:1}#ctPad .ctTools .ctSmall{font-size:11px;padding:7px 8px}#ctSwap2{align-self:center;padding:7px 22px}#ctSpec.on{gap:8px}
+  #ctSpec.on{justify-content:center}
+  .ctCheer{flex-direction:row}.ctTeamBox{flex:1}.ctCheer .ctBig{padding:26px 10px}
+  #ctSpec .ctRow2,#ctSpec #ctSwap2{max-width:none}
+}
+@media (orientation:landscape) and (max-height:380px){
+  .ctScreen .hint{display:none}
+  .ctGrid button span{font-size:24px}.ctCheer .ctBig{padding:18px 8px}
+}
+/* ===== Duelo en pantallas táctiles y bajas ===== */
+@media (pointer:coarse){.mv .kb,.mv2 .kb{display:none}.mt th:last-child,.mt td:last-child{display:none}}
+@media (max-height:520px) and (orientation:landscape){
+  #duelHud{bottom:calc(42px + var(--safeB));padding:0 8px;gap:8px}
+  .dpan{width:calc(50vw - 14px);padding:5px 7px;border-radius:12px}
+  .dpan .dn{font-size:10px;margin-bottom:3px}
+  .bar{height:6px;margin-bottom:3px}.mtr{height:8px;margin:2px 0 4px}
+  .mv{gap:4px}.mv button{padding:3px 2px;border-radius:9px;min-height:34px}.mv .ic{font-size:17px}
+  .mv2{gap:4px;margin-top:4px}.mv2 button{padding:3px 2px;border-radius:9px;min-height:28px}.mv2 .ic{font-size:13px}.mv2 .nm{font-size:9px;display:inline}
+  #duelOv{padding:10px 14px}#duelOv h3{font-size:24px}#duelOv p{font-size:12px;margin-top:4px}
+  .mt{font-size:11px;margin-top:6px}.mt td,.mt th{padding:2px 6px}
+  .dbtns{margin-top:10px;gap:8px}.dbtns .btn{font-size:13px;padding:.5em .9em}
+  .pick{gap:10px;margin-top:6px}.pc{width:calc(50vw - 24px);gap:5px}.fcard{padding:4px 8px}.fcard b{font-size:13px}.fcard small{font-size:10px}
+  .opts{font-size:11px;gap:10px;margin-top:6px}
+  #qr{width:120px;height:120px;margin-top:6px}.room b{font-size:28px}
+  .score{top:6px;font-size:13px}.score span{padding:.1em .5em}
+}
+@media (max-height:400px) and (orientation:landscape){
+  .dpan .dn span:last-child{display:none}.mtr{height:6px}
+  .mv button{min-height:30px}.mv .nm{display:none}.mv2 .nm{font-size:8px}
+  .sceneTitle{font-size:18px!important}
+  #hud{padding:2px 8px}.navb{width:30px;height:30px;font-size:14px}#dots i{width:7px;height:7px}#dots i.on{width:18px}
+  #duelHud{bottom:calc(36px + var(--safeB))}
+}
+
+/* ===== Botones de combate más legibles ===== */
+.mv button,.mv2 button{background:linear-gradient(160deg,#4d331b,#2b1b0d);border:1.5px solid rgba(255,210,140,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 0 rgba(0,0,0,.35)}
+.dpan.r .mv button,.dpan.r .mv2 button{border-color:rgba(255,90,105,.65)}
+.dpan.b .mv button,.dpan.b .mv2 button{border-color:rgba(90,190,255,.65)}
+.mv .ic,.mv2 .ic{filter:drop-shadow(0 2px 2px rgba(0,0,0,.8));line-height:1.05}
+.mv .nm,.mv2 .nm{color:#fff;text-shadow:0 1px 2px #000;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mv .cd,.mv2 .cd{background:rgba(0,0,0,.42)}
+.mv button.lock{opacity:1;filter:none;background:linear-gradient(0deg,rgba(255,181,61,.42) var(--en,0%),transparent var(--en,0%)),linear-gradient(160deg,#3a2a1c,#22170c)}
+.mv button.lock .ic{filter:grayscale(.6) drop-shadow(0 2px 2px rgba(0,0,0,.8))}
+.mv button.ready{background:linear-gradient(160deg,#8a5a12,#4a2a06)}
+.mv2 .spb{background:linear-gradient(160deg,#5a2f8a,#2c1648)!important;border-color:#c58cff!important}
+.mv2 button .ic{font-size:clamp(14px,1.4vw,20px)}
+.ctGrid button[data-m="3"]{background:linear-gradient(0deg,rgba(255,181,61,.4) var(--en,0%),transparent var(--en,0%)),linear-gradient(160deg,#4a3018,#2a1a0c)}
+.ctGrid button .cd,.ctRow button .cd{background:rgba(0,0,0,.42)}
+@media (max-height:560px) and (orientation:landscape){
+  .dpan{padding:5px 6px}
+  .mv{gap:4px}.mv button{min-height:44px;padding:3px 2px;gap:0}
+  .mv .ic{font-size:19px}.mv .nm{display:block!important;font-size:10px}
+  .mv2{gap:4px;margin-top:4px}.mv2 button{min-height:32px;padding:2px 3px;gap:4px}
+  .mv2 .ic{font-size:15px}.mv2 .nm{display:inline!important;font-size:10px}
+}
+@media (max-height:400px) and (orientation:landscape){
+  .mv button{min-height:40px}.mv .ic{font-size:17px}.mv .nm{font-size:9.5px}
+  .mv2 button{min-height:28px}.mv2 .nm{font-size:9.5px}
+  .dpan .dn{font-size:9.5px}
+}
 </style>
 </head>
 <body>
@@ -779,7 +860,7 @@ const S3={land:true,t:0,
   const c=$('#c3'),{W,H,d}=fit(c),x=c.getContext('2d');
   const gy=landscape(x,W,H,PALS.merida,this.t,{gy:.7,par:TILT.x});
   if(H/d>560){x.fillStyle='rgba(255,255,255,.75)';x.font=`700 ${Math.round(11*d)}px sans-serif`;x.textAlign='left';x.fillText('Sierra Nevada de Mérida · territorio de '+nick(),W*.03,gy-H*.33)}
-  const span=16.6,ppm=Math.min(W*.95/span,H*.4/2.4),camL=span/2-W/ppm/2;const SX=wx=>(wx-camL)*ppm;
+  const span=17.2,ppm=Math.min(W*.95/span,H*.4/2.4),camL=span/2-.6-W/ppm/2;const SX=wx=>(wx-camL)*ppm;
   for(let m=0;m<=16;m++){const xx=SX(m);x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=1.5*d;x.beginPath();x.moveTo(xx,gy+3*d);x.lineTo(xx,gy+(m%5?8:15)*d);x.stroke();if(m%2===0){x.fillStyle='rgba(255,255,255,.75)';x.font=`${Math.round(11*d)}px sans-serif`;x.textAlign='center';x.fillText(m+' m',xx,gy+28*d)}}
   const dx=2.3,cx=dx+L/2;
   [[SX(.65),.5],[SX(cx),L*.42],[SX(dx+L+1.1+2.25),2.3]].forEach(([sx,rw])=>{const sg=x.createRadialGradient(sx,gy,0,sx,gy,rw*ppm);sg.addColorStop(0,'rgba(0,0,0,.45)');sg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=sg;x.beginPath();x.ellipse(sx,gy,rw*ppm,ppm*.22,0,0,7);x.fill()});
@@ -824,9 +905,9 @@ const MOVES=[
  {ic:'✨',n:'Especial',k:['r','p'],cd:9,d:'El movimiento propio de tu dinosaurio.'}];
 const icOf=(M,i)=>Array.isArray(M.ic)?M.ic[i]:M.ic;
 const FIGHTERS=[
- {n:'Ankylosaurus',sub:'El tanque · hasta 8 m',hp:110,dmg:1.1,spd:.88,green:.15,scale:1.08,tint:[1,1,1],d:'El más grande: pega más fuerte, pero es más lento.',sp:{k:'stomp',n:'Pisotón sísmico',d:'Se para en dos patas y pisa: el rival queda mareado.'}},
- {n:'Zuul',sub:'«Destructor de espinillas» · ~6 m',hp:100,dmg:1.0,spd:1.0,green:.21,scale:.95,tint:[.92,1.06,.9],d:'Equilibrado y certero: su zona verde es más ancha.',sp:{k:'sweep',n:'Destructor de espinillas',d:'Barrido bajo: 14 de daño y deja al rival cojo y lento.'}},
- {n:'Euoplocephalus',sub:'Ágil, con párpados de hueso · ~5,5 m',hp:90,dmg:.9,spd:1.25,green:.15,scale:.86,tint:[1.08,.96,.84],d:'Pequeño y rápido: recarga antes y se mueve más.',sp:{k:'roll',n:'Rodada acorazada',d:'Rueda hacia atrás, esquiva todo y su próximo golpe pega +40%.'}}];
+ {n:'Ankylosaurus',sub:'El tanque · hasta 8 m',hp:110,dmg:1.1,spd:.88,green:.15,scale:1.08,tint:[1,1,1],d:'El más grande: pega más fuerte, pero es más lento.',sp:{k:'stomp',n:'Pisotón sísmico',s:'Pisotón',d:'Se para en dos patas y pisa: el rival queda mareado.'}},
+ {n:'Zuul',sub:'«Destructor de espinillas» · ~6 m',hp:100,dmg:1.0,spd:1.0,green:.21,scale:.95,tint:[.92,1.06,.9],d:'Equilibrado y certero: su zona verde es más ancha.',sp:{k:'sweep',n:'Destructor de espinillas',s:'Barrido',d:'Barrido bajo: 14 de daño y deja al rival cojo y lento.'}},
+ {n:'Euoplocephalus',sub:'Ágil, con párpados de hueso · ~5,5 m',hp:90,dmg:.9,spd:1.25,green:.15,scale:.86,tint:[1.08,.96,.84],d:'Pequeño y rápido: recarga antes y se mueve más.',sp:{k:'roll',n:'Rodada acorazada',s:'Rodada',d:'Rueda hacia atrás, esquiva todo y su próximo golpe pega +40%.'}}];
 const mulT=(a,b)=>[a[0]*b[0],a[1]*b[1],a[2]*b[2]];
 PALS.duel2={sky:['#1a0610','#6a1420','#d2402a','#ff8a4a'],sun:'#ffd0a0',sunX:.5,sunY:.6,mtn:['#5a1e22','#42161a','#2c0e12','#160608'],fog:'255,90,60',ground:['#3a1810','#140806'],plant:'#0b0403'};
 PALS.duel3={sky:['#03040c','#0c1430','#2a2850','#4a3050'],sun:'#e8f0ff',sunX:.76,sunY:.2,mtn:['#2a2440','#1c1a30','#121020','#07070f'],fog:'150,160,255',ground:['#17121a','#07060a'],plant:'#020203',volcano:true};
@@ -1049,9 +1130,9 @@ const S5={land:true,
   if(DU.state==='count'){const n=Math.ceil(DU.cd-.2),s2=n>0?String(n):'¡GARROTAZO!';x.textAlign='center';x.font=`900 ${Math.round(34*d*sz)}px Impact,sans-serif`;x.lineWidth=6*d;x.strokeStyle='#2a1300';const rn='RONDA '+DU.round+(DU.round===2?' · ATARDECER ROJO':DU.round>=3?' · NOCHE':'');x.strokeText(rn,W/2,H*.22);x.fillStyle='#fff1c2';x.fillText(rn,W/2,H*.22);x.font=`900 ${Math.round((n>0?140:80)*d*Math.min(1,W/d/900+.3))}px Impact,sans-serif`;x.lineWidth=10*d;x.strokeText(s2,W/2,H*.4);x.fillStyle='#ffb53d';x.fillText(s2,W/2,H*.4)}
   if(DU.state==='ko'){const k=1-DU.koT/2.4,sc2=k<.12?2.4-k/.12*1.4:1+.04*Math.sin(k*30);x.save();x.translate(W/2,H*.38);x.scale(sc2,sc2);x.rotate(-.06);x.textAlign='center';x.font=`900 ${Math.round(130*d*Math.min(1,W/d/900+.3))}px Impact,sans-serif`;x.lineWidth=12*d;x.strokeStyle='#2a1300';x.strokeText('K.O.',0,0);const kg=x.createLinearGradient(0,-60*d,0,60*d);kg.addColorStop(0,'#fff1c2');kg.addColorStop(.5,'#ffb53d');kg.addColorStop(1,'#ff3b1e');x.fillStyle=kg;x.fillText('K.O.',0,0);x.restore()}
   x.textBaseline='alphabetic';
-  DU.p.forEach((P,i)=>{$('#dnm'+i).textContent=(i?'🔵 ':'🔴 ')+P.F.n.toUpperCase()+(i&&DU.cpu?' 🤖':'');$('#dw'+i).textContent='●'.repeat(DU.wins[i])+'○'.repeat(Math.max(0,2-DU.wins[i]));$('#bh'+i).style.width=(P.hp/P.max*100)+'%';$('#bgh'+i).style.width=(P.ghost/P.max*100)+'%';$('#dhp'+i).textContent=Math.round(P.hp/P.max*100)+'%';$('#be'+i).style.width=P.en+'%';$('#ben'+i).classList.toggle('full',P.en>=100);$('#bm'+i).style.left=(P.meter*100)+'%';const g=$('#bg'+i);g.style.left=(50-P.F.green*50)+'%';g.style.width=(P.F.green*100)+'%';const sn=$('#mn'+i+'6');if(sn.textContent!==P.F.sp.n)sn.textContent=P.F.sp.n;
-   MOVES.forEach((M,j)=>{const b=$('#mb'+i+j),cdm=j===4||j===5?M.cd:M.cd*cdMul(P);b.querySelector('.cd').style.height=(cdm?Math.min(1,P.cd[j]/cdm)*100:0)+'%';if(j===3){b.classList.toggle('ready',P.en>=100);b.classList.toggle('lock',P.en<100)}})});
-  DU.netT-=real;if(DU.netT<=0&&NET.conns.length){DU.netT=.15;netAll({t:'st',state:DU.state,hp:DU.p.map(p=>p.hp/p.max*100),en:DU.p.map(p=>p.en),names:DU.p.map(p=>p.F.n),sp:DU.p.map(p=>p.F.sp.n),crowd:NET.crowd,wins:DU.wins,cd:DU.p.map(p=>p.cd.map((v,j)=>{const c=j===4||j===5?MOVES[j].cd:MOVES[j].cd*cdMul(p);return c?Math.min(1,v/c):0}))})}}};
+  DU.p.forEach((P,i)=>{$('#dnm'+i).textContent=(i?'🔵 ':'🔴 ')+P.F.n.toUpperCase()+(i&&DU.cpu?' 🤖':'');$('#dw'+i).textContent='●'.repeat(DU.wins[i])+'○'.repeat(Math.max(0,2-DU.wins[i]));$('#bh'+i).style.width=(P.hp/P.max*100)+'%';$('#bgh'+i).style.width=(P.ghost/P.max*100)+'%';$('#dhp'+i).textContent=Math.round(P.hp/P.max*100)+'%';$('#be'+i).style.width=P.en+'%';$('#ben'+i).classList.toggle('full',P.en>=100);$('#bm'+i).style.left=(P.meter*100)+'%';const g=$('#bg'+i);g.style.left=(50-P.F.green*50)+'%';g.style.width=(P.F.green*100)+'%';const sn=$('#mn'+i+'6'),spn=P.F.sp.s;if(sn.textContent!==spn)sn.textContent=spn;
+   MOVES.forEach((M,j)=>{const b=$('#mb'+i+j),cdm=j===4||j===5?M.cd:M.cd*cdMul(P);b.querySelector('.cd').style.height=(cdm?Math.min(1,P.cd[j]/cdm)*100:0)+'%';if(j===3){b.classList.toggle('ready',P.en>=100);b.classList.toggle('lock',P.en<100);b.style.setProperty('--en',Math.round(P.en)+'%')}})});
+  DU.netT-=real;if(DU.netT<=0&&NET.conns.length){DU.netT=.15;netAll({t:'st',state:DU.state,hp:DU.p.map(p=>p.hp/p.max*100),en:DU.p.map(p=>p.en),names:DU.p.map(p=>p.F.n),sp:DU.p.map(p=>p.F.sp.s),crowd:NET.crowd,wins:DU.wins,cd:DU.p.map(p=>p.cd.map((v,j)=>{const c=j===4||j===5?MOVES[j].cd:MOVES[j].cd*cdMul(p);return c?Math.min(1,v/c):0}))})}}};
 
 /* ===== multijugador en la misma red Wi-Fi (PeerJS / WebRTC) ===== */
 const NET={peer:null,id:null,code:null,conns:[],crowd:[0,0],specs:0,bombCD:0};
@@ -1095,9 +1176,9 @@ async function controller(code0){document.body.classList.add('ctrlMode');const C
  const S={code:code0,role:null,team:-1,conn:null,peer:null,ready:false,rtt:60,lastM:0,lastSh:0,motion:false,wl:null};
  C.innerHTML=`<div id="ctHead"><b class="epic grad" style="font-size:20px">Misión Cretácico</b><span id="ctNet">⏳</span></div>
  <div class="ctScreen" id="ctJoin"><h2 class="epic grad" style="font-size:32px;text-align:center">Código de la sala</h2><p class="hint" style="text-align:center">Míralo en la pantalla grande. Todos en el mismo Wi-Fi.</p><input id="ctCode" inputmode="numeric" maxlength="4" placeholder="1234" autocomplete="off"><button class="ctBig a" id="ctGo">Entrar</button></div>
- <div class="ctScreen" id="ctRole"><h2 class="epic grad" style="font-size:30px;text-align:center">¿Cómo quieres jugar?</h2><button class="ctBig r" data-r="0">🔴 Jugar en Rojo</button><button class="ctBig b" data-r="1">🔵 Jugar en Azul</button><button class="ctBig s" data-r="s">👀 Ser público</button><p class="hint" style="text-align:center">El público anima, cura y lanza bombas.</p></div>
- <div class="ctScreen" id="ctPad"><div class="ctTop"><b id="ctName"></b><span id="ctSt">Esperando…</span></div><div class="bar hp"><i id="ctHp"></i></div><div class="bar en"><i id="ctEn"></i></div><div class="ctGrid" id="ctGrid"></div><div class="ctRow" id="ctRow"></div><button class="ctSmall" id="ctShake">📳 Activar: agita el celular para cargar el súper</button><button class="ctSmall" id="ctSwap">Cambiar de equipo o rol</button></div>
- <div class="ctScreen" id="ctSpec"><h2 class="epic grad" style="font-size:28px;text-align:center">👀 Público</h2><p class="hint" style="text-align:center">Toca rápido para animar. Al llenar la barra, ese equipo recibe un premio.</p><div class="ctMeter"><i id="cmR" style="background:var(--red)"></i></div><button class="ctBig r" data-c="0">📣 ¡Vamos Rojo!</button><div class="ctMeter"><i id="cmB" style="background:var(--blue)"></i></div><button class="ctBig b" data-c="1">📣 ¡Vamos Azul!</button><div class="ctRow2"><button class="ctSmall" data-bomb="0">💣 Bomba al Rojo</button><button class="ctSmall" data-bomb="1">💣 Bomba al Azul</button></div><p id="ctMsg2"></p><button class="ctSmall" id="ctSwap2">Cambiar de rol</button></div>`;
+ <div class="ctScreen" id="ctRole"><h2 class="epic grad" style="font-size:30px;text-align:center">¿Cómo quieres jugar?</h2><div class="ctRoleBtns"><button class="ctBig r" data-r="0">🔴 Jugar en Rojo</button><button class="ctBig b" data-r="1">🔵 Jugar en Azul</button><button class="ctBig s" data-r="s">👀 Ser público</button></div><p class="hint" style="text-align:center">El público anima, cura y lanza bombas.</p></div>
+ <div class="ctScreen" id="ctPad"><div class="ctInfo"><div class="ctTop"><b id="ctName"></b><span id="ctSt">Esperando…</span></div><div class="bar hp"><i id="ctHp"></i></div><div class="bar en"><i id="ctEn"></i></div></div><div class="ctGrid" id="ctGrid"></div><div class="ctRow" id="ctRow"></div><div class="ctTools"><button class="ctSmall" id="ctShake">📳 Activar: agita el celular para cargar el súper</button><button class="ctSmall" id="ctSwap">Cambiar de equipo o rol</button></div></div>
+ <div class="ctScreen" id="ctSpec"><h2 class="epic grad" style="font-size:28px;text-align:center">👀 Público</h2><p class="hint" style="text-align:center">Toca rápido para animar. Al llenar la barra, ese equipo recibe un premio.</p><div class="ctCheer"><div class="ctTeamBox"><div class="ctMeter"><i id="cmR" style="background:var(--red)"></i></div><button class="ctBig r" data-c="0">📣 ¡Vamos Rojo!</button></div><div class="ctTeamBox"><div class="ctMeter"><i id="cmB" style="background:var(--blue)"></i></div><button class="ctBig b" data-c="1">📣 ¡Vamos Azul!</button></div></div><div class="ctRow2"><button class="ctSmall" data-bomb="0">💣 Bomba al Rojo</button><button class="ctSmall" data-bomb="1">💣 Bomba al Azul</button></div><p id="ctMsg2"></p><button class="ctSmall" id="ctSwap2">Cambiar de rol</button></div>`;
  const show=id=>$$('.ctScreen').forEach(e=>e.classList.toggle('on',e.id===id));
  const setNet=(t,c)=>{const e=$('#ctNet');e.textContent=t;e.style.color=c||''};
  const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
@@ -1123,7 +1204,7 @@ async function controller(code0){document.body.classList.add('ctrlMode');const C
   if(S.team<0)return;const T=S.team;$('#ctHp').style.width=dd.hp[T]+'%';$('#ctEn').style.width=dd.en[T]+'%';
   if(dd.names){$('#ctName').textContent=(T?'🔵 ':'🔴 ')+dd.names[T];const e=$('#ctn6');if(e&&dd.sp)e.textContent=dd.sp[T]}
   $('#ctSt').textContent=dd.state==='fight'?'⚔️ ¡A pelear!':dd.state==='count'?'⏳ Preparados…':dd.state==='ko'?'💥 K.O.':dd.state==='replay'?'⏪ Repetición':dd.state==='end'?'🏁 Fin del duelo':'Esperando…';
-  $$('#ctGrid button,#ctRow button').forEach(b=>{const j=+b.dataset.m;b.querySelector('.cd').style.height=(((dd.cd[T]||[])[j]||0)*100)+'%';if(j===3)b.classList.toggle('ready',dd.en[T]>=100)})}
+  $$('#ctGrid button,#ctRow button').forEach(b=>{const j=+b.dataset.m;b.querySelector('.cd').style.height=(((dd.cd[T]||[])[j]||0)*100)+'%';if(j===3){b.classList.toggle('ready',dd.en[T]>=100);b.style.setProperty('--en',Math.round(dd.en[T])+'%')}})}
  function dial(){if(!S.peer||!S.peer.open||!S.code)return;if(S.conn&&S.conn.open)return;const cn=S.peer.connect(roomId(S.code),{reliable:true});S.conn=cn;
   cn.on('open',()=>{S.ready=true;setNet('✅ conectado','#79d48b');hello();if(!S.role)show('ctRole')});cn.on('data',onData);
   cn.on('close',()=>{S.ready=false;setNet('🔄 reconectando…','#ffb53d');setTimeout(dial,1500)});cn.on('error',()=>{})}
